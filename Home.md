@@ -1,7 +1,7 @@
 # Welcome to the ThrottlingService wiki
 
 ## Summary
-This library was created in order to provide a basic in-memory throttle for a total number of  `requestsPerPeriod /  `periodInMinutes, throttled by unique caller identities (e.g. a supplied token for example). 
+This library was created in order to provide a basic in-memory throttle for a total number of  `requestsPerPeriod /  periodInMinutes`, throttled by unique caller identities (e.g. a supplied token for example). 
 
 The expiration time window is sliding so that the total requests over the specified period are counted from the current minute and the previous `periodInMinutes`. 
 
