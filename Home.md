@@ -1,7 +1,9 @@
 # Welcome to the ThrottlingService wiki
 
 ## Summary
-This library was created in order to provide a basic in-memory throttle for number of requests per x minutes from specific caller identities.
+This library was created in order to provide a basic in-memory throttle for a total number of  `x` requests over `y` minutes, throttled by unique caller identities (e.g. a supplied token for example). 
+
+The expiration time window is sliding so that the total requests over the specified period are counted from the current minute and the previous `periodInMinutes`. 
 
 Please see the [sample file](https://github.com/InitiateNorth/ThrottlingService/blob/master/InitateNorth.ThrottlingService.Sample/Program.cs) for a demo of it's basic usage.
 
@@ -13,5 +15,7 @@ if (!throttlingService.IsThrottled(identity))`
     // Perform the action which is to be protected by throttling.
 }
 ```
+
+When throttled, the service will not continue to increase the number of requests when calling `IsThrottled`, so you can retry as often as is sensible in your app.
 
 Obviously, if the app crashes, is restarted (or the machine running it) the cache will be reset.
