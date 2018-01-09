@@ -7,6 +7,7 @@ Please see the [sample file](https://github.com/InitiateNorth/ThrottlingService/
 
 It should be noted that making a call to `IsThrottled `when you have not reached the throttle limit, counts towards the current total of requests you have made. Therefore, the expected usage for the code would be something like:
 
+```C#
 `if (!throttlingService.IsThrottled(identity))`
 `{`
     `// Perform the action which is to be protected by throttling.`
